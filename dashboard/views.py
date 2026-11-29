@@ -24,12 +24,6 @@ LANGUAGES = {
 # Shown in this order in the hero section.
 SOCIAL_LINKS = [
     {
-        "platform": "Instagram",
-        "url": "https://www.instagram.com/ryoqrieger/",
-        "fa_icon": "fa-brands fa-instagram",
-        "label": "ryoqrieger",
-    },
-    {
         "platform": "LinkedIn",
         "url": "https://www.linkedin.com/in/ryoqrieger",
         "fa_icon": "fa-brands fa-linkedin",
@@ -40,12 +34,6 @@ SOCIAL_LINKS = [
         "url": "https://www.researchgate.net/profile/Farhan-Shahid-5",
         "fa_icon": "fa-brands fa-researchgate",
         "label": "Farhan Shahid",
-    },
-    {
-        "platform": "YouTube",
-        "url": "https://www.youtube.com/@ryoqrieger/",
-        "fa_icon": "fa-brands fa-youtube",
-        "label": "@ryoqrieger",
     },
 ]
 
@@ -104,9 +92,9 @@ SPOTIFY = {
             "image_filename": "kendricklamar.jpg",
         },
         {
-            "name": "Panic! At The Disco",
-            "url": "https://open.spotify.com/artist/20JZFwl6HVl6yg8a4H3ZqK",
-            "image_filename": "panicatthedisco.jpg",
+            "name": "Kanye West",
+            "url": "https://open.spotify.com/artist/5K4W6rqBFWDnAN6FQUkS6x",
+            "image_filename": "kanye_west.jpg",
         },
     ],
 }

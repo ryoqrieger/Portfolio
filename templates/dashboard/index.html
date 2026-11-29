@@ -185,7 +185,7 @@
                 {% for artist in spotify.artists %}
                 <a href="{{ artist.url }}" target="_blank" rel="noopener noreferrer" class="artist-card">
                     <div class="artist-card__img-wrap">
-                        <img src="{% static 'dashboard/img/artists/'|add:artist.image_filename %}" alt="{{ artist.name }}" class="artist-card__img" loading="lazy">
+                        <img src="{% static 'dashboard/img/artists/'|add:artist.image_filename %}" alt="{{ artist.name }}" class="artist-card__img" loading="lazy" onerror="this.style.display='none'">
                         <span class="artist-card__initials">{{ artist.name|slice:":2"|upper }}</span>
                     </div>
                     <span class="artist-card__name">{{ artist.name }}</span>

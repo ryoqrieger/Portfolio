@@ -18,7 +18,7 @@ But it's not a boring static page. Lowkey, a lot is happening behind the scenes:
 
 | Section | What you get |
 |---|---|
-| Hero | Name, handle, tagline, profile pic, the AI bio, language chips, and socials (Instagram, LinkedIn, ResearchGate, YouTube) |
+| Hero | Name, handle, tagline, profile pic, the AI bio, language chips, and social links (LinkedIn, ResearchGate) |
 | What I'm building | 4 repo cards with live star count and language, my GitHub contribution chart, and a Codeforces card (rating, max rating, rank, problems solved, rating history line chart, submission heatmap) |
 | What I'm into | Spotify artists and an embedded playlist, YouTubers I'm obsessed with, and 4 films I keep rewatching |
 | Footer | Built-with line and a link to this repo |
