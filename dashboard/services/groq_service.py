@@ -14,9 +14,10 @@ GROQ_TIMEOUT_SECONDS = 8
 FALLBACK_BIO = (
     "I'm Farhan, a CSE undergrad at North South University in Dhaka. "
     "Most of what I care about sits at the edge of AI and people — "
-    "two of my projects apply machine learning to mental health screening "
-    "for university students, one is a community platform built around "
-    "shared interests and local life, and one is this portfolio itself. "
+    "I've built mental health tools for university students (a research project "
+    "and a tracking platform), a community platform around shared interests "
+    "and local life, and I'm now teaching a model to recognise the same person "
+    "across different cameras. "
     "I'm working toward AI/ML research, picking up Codeforces "
     "on the side to sharpen how I think. "
     "I speak Bangla and English, and I'm aspiring to be multilingual — "
@@ -39,10 +40,10 @@ Tone — this is the most important part:
 Facts to weave in naturally (do NOT list them — blend them):
 - His main ambition: AI/ML research
 - His four GitHub projects:
-  1. Mental Health Assessment — applies machine learning to screen for mental health conditions among Bangladeshi university students
+  1. Mental Health Assessment — a research project that uses machine learning to classify mental health status among Bangladeshi university students from standard psychometric scales
   2. Baymax — a mental health tracking system for university students
   3. CityConnect — a community-driven social platform that connects people by shared interests, location, and local events
-  4. Portfolio — a personal portfolio dashboard
+  4. WorldModel-ReID — person re-identification: recognising the same person across different cameras using a camera-normalized world model
 - He is building problem-solving skills through Codeforces — this is a discipline he is developing, not his identity
 - Languages: fluent in Bangla and English, aspiring to be multilingual — currently learning French
 - Music: Adele, Joji, Kendrick Lamar, Kanye West

@@ -59,9 +59,9 @@ GITHUB_REPOS = [
         "url": "https://github.com/ryoqrieger/CityConnect",
     },
     {
-        "name": "Portfolio",
-        "description": "Personal Portfolio Dashboard.",
-        "url": "https://github.com/ryoqrieger/Portfolio",
+        "name": "WorldModel-ReID",
+        "description": "Camera-Normalized World Model for Person Re-Identification.",
+        "url": "https://github.com/ryoqrieger/WorldModel-ReID",
     },
 ]
 
