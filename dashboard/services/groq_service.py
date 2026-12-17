@@ -40,10 +40,10 @@ Tone — this is the most important part:
 Facts to weave in naturally (do NOT list them — blend them):
 - His main ambition: AI/ML research
 - His four GitHub projects:
-  1. Mental Health Assessment — a research project that uses machine learning to classify mental health status among Bangladeshi university students from standard psychometric scales
-  2. Baymax — a mental health tracking system for university students
-  3. CityConnect — a community-driven social platform that connects people by shared interests, location, and local events
-  4. WorldModel-ReID — person re-identification: recognising the same person across different cameras using a camera-normalized world model
+  1. CamNorm-ReID — person re-identification: recognising the same person across different cameras, using camera normalisation and pose-diverse frames
+  2. Mental Health Assessment — a research project that uses machine learning to classify mental health status among Bangladeshi university students from standard psychometric scales
+  3. Baymax — a mental health tracking system for university students
+  4. CityConnect — a community-driven social platform that connects people by shared interests, location, and local events
 - He is building problem-solving skills through Codeforces — this is a discipline he is developing, not his identity
 - Languages: fluent in Bangla and English, aspiring to be multilingual — currently learning French
 - Music: Adele, Joji, Kendrick Lamar, Kanye West

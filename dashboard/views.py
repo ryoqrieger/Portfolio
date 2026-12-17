@@ -24,6 +24,18 @@ LANGUAGES = {
 # Shown in this order in the hero section.
 SOCIAL_LINKS = [
     {
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/ryoqrieger",
+        "fa_icon": "fa-brands fa-instagram",
+        "label": "ryoqrieger",
+    },
+    {
+        "platform": "X",
+        "url": "https://x.com/ryoqrieger",
+        "fa_icon": "fa-brands fa-x-twitter",
+        "label": "ryoqrieger",
+    },
+    {
         "platform": "LinkedIn",
         "url": "https://www.linkedin.com/in/ryoqrieger",
         "fa_icon": "fa-brands fa-linkedin",
@@ -35,6 +47,24 @@ SOCIAL_LINKS = [
         "fa_icon": "fa-brands fa-researchgate",
         "label": "Farhan Shahid",
     },
+    {
+        "platform": "GitHub",
+        "url": "https://github.com/ryoqrieger",
+        "fa_icon": "fa-brands fa-github",
+        "label": "ryoqrieger",
+    },
+    {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/@ryoqrieger",
+        "fa_icon": "fa-brands fa-youtube",
+        "label": "@ryoqrieger",
+    },
+    {
+        "platform": "Twitch",
+        "url": "https://www.twitch.tv/ryoqrieger",
+        "fa_icon": "fa-brands fa-twitch",
+        "label": "ryoqrieger",
+    },
 ]
 
 # ── GitHub repositories ────────────────────────────────────────────────────────
@@ -43,6 +73,11 @@ GITHUB_PROFILE_URL = "https://github.com/ryoqrieger"
 GITHUB_CHART_URL = "https://ghchart.rshah.org/ryoqrieger"
 
 GITHUB_REPOS = [
+    {
+        "name": "CamNorm-ReID",
+        "description": "Camera-Normalised Person Re-Identification with Pose-Diverse Frames.",
+        "url": "https://github.com/ryoqrieger/CamNorm-ReID",
+    },
     {
         "name": "Mental-Health-Assessment",
         "description": "Machine Learning-Based Mental Health Status Classification Among Bangladeshi University Students Using Combined Psychometric Scales.",
@@ -57,11 +92,6 @@ GITHUB_REPOS = [
         "name": "CityConnect",
         "description": "A Community-Driven Social Platform Connecting People by Shared Interests, Location, and Local Events.",
         "url": "https://github.com/ryoqrieger/CityConnect",
-    },
-    {
-        "name": "WorldModel-ReID",
-        "description": "Camera-Normalized World Model for Person Re-Identification.",
-        "url": "https://github.com/ryoqrieger/WorldModel-ReID",
     },
 ]
 
