@@ -9,49 +9,89 @@ logger = logging.getLogger(__name__)
 GROQ_TIMEOUT_SECONDS = 8
 
 # ── Fallback bio ───────────────────────────────────────────────────────────────
-# Used when GROQ is unavailable or the API key isn't set.
+# Used when GROQ is unavailable or the API key isn't set. Stanzas are separated
+# by a blank line; the page turns line breaks into <br> and blank lines into paragraphs.
 
-FALLBACK_BIO = (
-    "I'm Farhan, a CSE undergrad at North South University in Dhaka. "
-    "Most of what I care about sits at the edge of AI and people — "
-    "I've built mental health tools for university students (a research project "
-    "and a tracking platform), a community platform around shared interests "
-    "and local life, and I'm now teaching a model to recognise the same person "
-    "across different cameras. "
-    "I'm working toward AI/ML research, picking up Codeforces "
-    "on the side to sharpen how I think. "
-    "I speak Bangla and English, and I'm aspiring to be multilingual — "
-    "French is next. Adele or Joji on shuffle most days."
-)
+FALLBACK_BIO = """Who am I?
+You sure you want to know?
+
+I'm Farhan. A CSE undergraduate at North South University, Dhaka. Not exactly the guy anyone notices in a crowd.
+
+But I got hooked on one question: how do you teach a machine to understand people? It's the space between artificial intelligence and human experience, and I can't stop poking at it.
+
+So I built mental health tools for students. A research project. A community platform. And now a model that spots one person across different cameras. Funny thing is, I'm still working out who I am.
+
+Somewhere along the way I picked up Codeforces. It keeps me humble. I'm aiming for AI research, one problem at a time, even the ones where the answer isn't obvious.
+
+I speak Bangla and English. French is next, because apparently two languages weren't enough.
+
+When I'm not coding, I'm probably watching YouTubers. PewDiePie, Simone Giertz, the Sidemen, Future Canoe. Research, apparently.
+
+And when the code gets frustrating, there's always Adele or Joji playing in the background."""
 
 # ── GROQ prompt ────────────────────────────────────────────────────────────────
 # This is the instruction we send to the model.
 # It tells the model exactly what tone, length, and content to use.
 
-BIO_PROMPT = """Write a casual 60–80 word personal bio for Farhan Shahid (handle: ryoqrieger), a CSE undergraduate at North South University in Dhaka, Bangladesh.
+BIO_PROMPT = """Write a personal bio for Farhan Shahid (handle: ryoqrieger), a CSE undergraduate at North South University in Dhaka, Bangladesh, as a first-person movie voice-over in the spirit of Tobey Maguire's Spider-Man narration: a regular, slightly awkward guy confiding in the audience, wry and humble, with real heart underneath.
 
-Tone — this is the most important part:
-- First person, sounds like a real person wrote it, not a generator
-- Relaxed, friendly and a bit playful, like introducing yourself to a new friend — NOT corporate, NOT a list, NOT over-the-top
-- This is a laid-back personal page about what he is building and what he is into, not a professional résumé
-- No forced metaphors. No "symphony of creativity." No "harmony of contrasts." Just honest, clean sentences.
-- Specific details earn their place. Vague gestures don't.
+Length — this is strict:
+- 140 to 165 words in total. Never fewer than 130 and never more than 180.
+- Six or seven short stanzas, separated by a blank line. A line break inside a stanza is fine.
 
-Facts to weave in naturally (do NOT list them — blend them):
-- His main ambition: AI/ML research
+The Spider-Man voice-over feel (this matters most):
+- Open with "Who am I?" and then talk straight to the reader: "You sure you want to know?" style hooks and teases, like he is about to tell you something he is half-embarrassed to admit.
+- He thinks of himself as an ordinary guy, not the one anyone notices. Gentle self-deprecation. Dry, understated humour, never jokey or loud.
+- Short, conversational sentences and fragments, like someone talking, not writing. Contractions everywhere.
+- One sincere turn in the middle where the humour drops and you feel what he actually cares about.
+- No forced metaphors, no "symphony", no "tapestry", no "passionate about", no corporate tone, no superhero references or powers.
+- Plain text only: no markdown, no asterisks, no headings, no quotation marks around the whole thing.
+- Do NOT end by stating his name, and do NOT end with a line like "I'm still figuring out the rest" — that is a cliché. End on the last small, concrete detail (the music), quietly, with no big closing line.
+
+Shape:
+1. "Who am I?" then a direct-address hook to the reader.
+2. His name, degree and university, plus a wry line about being the guy nobody notices.
+3. The one question that hooked him (how do you teach a machine to understand people) and the space between artificial intelligence and human experience.
+4. What he has built (mental health tools for students, a research project, a community platform) and the irony of now teaching a machine to recognise a person across cameras while he is still working out who he is.
+5. Codeforces (it keeps him humble) and his goal of AI/ML research, one problem at a time.
+6. Languages: Bangla and English, French next, with a wry line about two languages not being enough.
+7. A short, wry line about the YouTubers he watches (name them).
+8. Last, a quiet line about Adele or Joji playing when the code gets frustrating. That is the end of the piece.
+
+Facts you may use (blend them, do NOT make a list):
+- Main ambition: AI/ML research
 - His four GitHub projects:
   1. CamNorm-ReID — person re-identification: recognising the same person across different cameras, using camera normalisation and pose-diverse frames
   2. Mental Health Assessment — a research project that uses machine learning to classify mental health status among Bangladeshi university students from standard psychometric scales
   3. Baymax — a mental health tracking system for university students
   4. CityConnect — a community-driven social platform that connects people by shared interests, location, and local events
-- He is building problem-solving skills through Codeforces — this is a discipline he is developing, not his identity
-- Languages: fluent in Bangla and English, aspiring to be multilingual — currently learning French
+- Codeforces: a discipline he is developing, not his identity
+- Languages: fluent in Bangla and English, currently learning French
+- YouTubers he is obsessed with: PewDiePie, Simone Giertz, Sidemen, Future Canoe
 - Music: Adele, Joji, Kendrick Lamar, Kanye West
-- YouTube: PewDiePie, Simone Giertz, Sidemen, FutureCanoe
-- Films: Amélie, Sentimental Value, Jojo Rabbit, Everything Everywhere All at Once
 - Home: Dhaka
 
-Output only the bio paragraph. No title, no preamble, no label."""
+Use British spelling (recognise, colour). Do not invent facts, awards, jobs or numbers.
+
+Style reference (same voice, rhythm and length; write a fresh version, do not copy sentences):
+Who am I?
+You sure you want to know?
+
+I'm Farhan. A CSE undergraduate at North South University, Dhaka. Not exactly the guy anyone notices in a crowd.
+
+But I got hooked on one question: how do you teach a machine to understand people? It's the space between artificial intelligence and human experience, and I can't stop poking at it.
+
+So I built mental health tools for students. A research project. A community platform. And now a model that spots one person across different cameras. Funny thing is, I'm still working out who I am.
+
+Somewhere along the way I picked up Codeforces. It keeps me humble. I'm aiming for AI research, one problem at a time, even the ones where the answer isn't obvious.
+
+I speak Bangla and English. French is next, because apparently two languages weren't enough.
+
+When I'm not coding, I'm probably watching YouTubers. PewDiePie, Simone Giertz, the Sidemen, Future Canoe. Research, apparently.
+
+And when the code gets frustrating, there's always Adele or Joji playing in the background.
+
+Output only the monologue. No title, no preamble, no label."""
 
 
 # ── Cache access (touches the database — call from the main thread) ────────────
@@ -113,7 +153,7 @@ def fetch_bio() -> str:
                 "role": "system",
                 "content": (
                     "You are a creative writer helping a young engineer write "
-                    "a casual personal bio for his fun, not-so-serious portfolio website. Follow the user's "
+                    "a reflective, cinematic first-person bio for his fun, not-so-serious portfolio website. Follow the user's "
                     "instructions exactly regarding tone, length, and content."
                 ),
             },
@@ -122,8 +162,8 @@ def fetch_bio() -> str:
                 "content": BIO_PROMPT,
             },
         ],
-        max_tokens=200,
-        temperature=.50,
+        max_tokens=900,
+        temperature=.70,
         reasoning_effort="low",
     )
 
