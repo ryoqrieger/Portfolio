@@ -12,11 +12,19 @@
 (function () {
   "use strict";
 
-  // Colours match the CSS design tokens in style.css
-  var ACCENT = "#ffffff";
-  var ACCENT_TINT = "rgba(255, 255, 255, 0.08)";
-  var INK_MUTED = "#9a9a9a";
-  var BORDER = "#2a2a2a";
+  // Colours come from the CSS design tokens, so they follow the active vibe.
+  function token(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  var ACCENT, ACCENT_TINT, INK_MUTED, BORDER;
+  function readColours() {
+    ACCENT = token("--clr-ink");
+    ACCENT_TINT = "rgba(255, 138, 101, 0.25)";
+    INK_MUTED = token("--clr-ink-faint");
+    BORDER = token("--clr-accent-light");
+  }
+  var ratingChart = null;
+  readColours();
 
   function readJSON(id) {
     var el = document.getElementById(id);
@@ -50,7 +58,7 @@
       return;
     }
 
-    new Chart(canvas, {
+    ratingChart = new Chart(canvas, {
       type: "line",
       data: {
         labels: history.map(function (p) { return p.date_label; }),
@@ -133,6 +141,78 @@
     );
   }
 
+  // ── 3. Rotating card under the bio ────────────────────────────────────────
+  function rotateNow() {
+    var box = document.getElementById("now-rotator");
+    if (!box) return;
+    var items = box.querySelectorAll(".now__item");
+    var current = 0;
+    var paused = false;
+
+    function next() {
+      items[current].classList.remove("is-active");
+      current = (current + 1) % items.length;
+      items[current].classList.add("is-active");
+    }
+
+    box.querySelector(".now__next").addEventListener("click", next);
+    box.addEventListener("mouseenter", function () { paused = true; });
+    box.addEventListener("mouseleave", function () { paused = false; });
+    box.addEventListener("focusin", function () { paused = true; });
+    box.addEventListener("focusout", function () { paused = false; });
+
+    // Reduced motion: no auto-rotation, the "next" button still works.
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setInterval(function () { if (!paused) next(); }, 3000);
+  }
+
+  // ── 4. Vibe switcher ──────────────────────────────────────────────────────
+  function vibeSwitcher() {
+    var button = document.getElementById("vibe-switch");
+    if (!button) return;
+    var vibes = ["vanilla", "matcha", "midnight"];
+    var root = document.documentElement;
+    var name = document.getElementById("vibe-name");
+    name.textContent = root.dataset.vibe || "vanilla";
+
+    button.addEventListener("click", function () {
+      var vibe = vibes[(vibes.indexOf(root.dataset.vibe || "vanilla") + 1) % vibes.length];
+      root.dataset.vibe = vibe;
+      name.textContent = vibe;
+      try { localStorage.setItem("vibe", vibe); } catch (e) {}
+      if (ratingChart) {
+        ratingChart.destroy();
+        readColours();
+        renderRatingChart();
+      }
+    });
+  }
+
+  // ── 5. Draggable stickers ─────────────────────────────────────────────────
+  function dragStickers() {
+    document.querySelectorAll(".sticker").forEach(function (sticker) {
+      var x = 0, y = 0, startX = 0, startY = 0, dragging = false;
+      sticker.addEventListener("pointerdown", function (e) {
+        dragging = true;
+        startX = e.clientX - x;
+        startY = e.clientY - y;
+        sticker.setPointerCapture(e.pointerId);
+      });
+      sticker.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        x = e.clientX - startX;
+        y = e.clientY - startY;
+        sticker.style.translate = x + "px " + y + "px";
+      });
+      function stop() { dragging = false; }
+      sticker.addEventListener("pointerup", stop);
+      sticker.addEventListener("pointercancel", stop);
+    });
+  }
+
   renderRatingChart();
   renderHeatmap();
+  rotateNow();
+  vibeSwitcher();
+  dragStickers();
 })();

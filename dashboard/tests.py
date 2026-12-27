@@ -29,7 +29,7 @@ class PortfolioPageTests(TestCase):
             response = self.client.get("/")
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "CSE undergrad at North South University")  # fallback bio
+        self.assertContains(response, "CSE kid at North South University")  # fallback bio
         self.assertNotContains(response, "repo-card__stars")                       # no fake "0 stars"
         self.assertContains(response, "—")                                         # unknown Codeforces stats
 

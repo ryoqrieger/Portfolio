@@ -11,6 +11,11 @@
 
         <!-- Left column: identity -->
         <div class="hero__name-block">
+            <div class="stickers" aria-hidden="true">
+                <span class="sticker sticker--a">works on my machine</span>
+                <span class="sticker sticker--b">bonjour (still learning)</span>
+                <span class="sticker sticker--c">drag me</span>
+            </div>
             <div class="hero__avatar-wrap">
                 <img src="{% static 'dashboard/img/profile.jpg' %}" alt="Farhan Shahid" class="hero__avatar" onerror="this.parentElement.classList.add('hero__avatar-wrap--fallback')">
                 <div class="hero__avatar-fallback">FS</div>
@@ -51,7 +56,21 @@
 
         <!-- Right column: bio + social -->
         <div class="hero__bio">
-            <p>{{ bio }}</p>
+            {{ bio|linebreaks }}
+        
+            <!-- Projects and interests, shown one at a time (see widgets.js) -->
+            <div class="now" id="now-rotator">
+                <ul class="now__list">
+                    {% for item in now_items %}
+                    <li class="now__item{% if forloop.first %} is-active{% endif %}">
+                        <span class="now__label">{{ item.label }}</span>
+                        <a href="{{ item.url }}"{% if item.url|slice:":1" != "#" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title }}</a>
+                        <span class="now__line">{{ item.line }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <button type="button" class="now__next" aria-label="Show the next one">next &rarr;</button>
+            </div>
         </div>
 
         <div class="hero__social">
@@ -65,6 +84,14 @@
 
     </div>
 </section>
+
+<!-- Scrolling ticker (the group is repeated so the loop has no gap) -->
+<div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+        <span class="ticker__group"><span>AI / ML</span><span>&#10022;</span><span>Codeforces</span><span>&#10022;</span><span>Dhaka</span><span>&#10022;</span><span>learning French</span><span>&#10022;</span><span>Person Re-ID</span><span>&#10022;</span><span>mental health tech</span><span>&#10022;</span></span>
+        <span class="ticker__group"><span>AI / ML</span><span>&#10022;</span><span>Codeforces</span><span>&#10022;</span><span>Dhaka</span><span>&#10022;</span><span>learning French</span><span>&#10022;</span><span>Person Re-ID</span><span>&#10022;</span><span>mental health tech</span><span>&#10022;</span></span>
+    </div>
+</div>
 
 <!-- ═══════════════════════════════════════════════════════════════════════
      WHAT I'M BUILDING
@@ -96,8 +123,9 @@
                         </span>
                         {% endif %}
                     </div>
+                    <span class="stamp stamp--{{ repo.stamp }}">{{ repo.stamp }}</span>
                     <p class="repo-card__desc">{{ repo.description }}</p>
-                    <span class="repo-card__lang">{{ repo.primary_language }}</span>
+                    {% if repo.primary_language %}<span class="repo-card__lang">{{ repo.primary_language }}</span>{% endif %}
                 </a>
                 {% endfor %}
             </div>
@@ -167,11 +195,12 @@
 <!-- ═══════════════════════════════════════════════════════════════════════
      WHAT I'M INTO
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="section">
+<section class="section" id="into">
     <h2 class="section__title">What I'm Into</h2>
 
+    <div class="bento">
     <!-- Spotify -->
-    <div class="taste-block">
+    <div class="taste-block taste-block--spotify">
         <div class="taste-block__header">
             <a href="{{ spotify.profile_url }}" target="_blank" rel="noopener noreferrer" class="subsection-header__link">
                 <i class="fa-brands fa-spotify"></i>
@@ -200,7 +229,7 @@
     </div>
 
     <!-- YouTube -->
-    <div class="taste-block">
+    <div class="taste-block taste-block--youtube">
         <div class="taste-block__header">
             <a href="{{ youtube.own_channel_url }}" target="_blank" rel="noopener noreferrer" class="subsection-header__link">
                 <i class="fa-brands fa-youtube"></i>
@@ -223,7 +252,7 @@
     </div>
 
     <!-- Letterboxd -->
-    <div class="taste-block">
+    <div class="taste-block taste-block--letterboxd">
         <div class="taste-block__header">
             <a href="{{ letterboxd.profile_url }}" target="_blank" rel="noopener noreferrer" class="subsection-header__link">
                 <i class="fa-solid fa-film"></i>
@@ -246,8 +275,24 @@
             {% endfor %}
         </div>
     </div>
+    </div>
 
 </section>
+
+<!-- Lore -->
+<section class="section" id="lore">
+    <h2 class="section__title">Lore</h2>
+    <ol class="lore">
+        {% for chapter in lore %}
+        <li class="lore__item">
+            <span class="lore__tag">{{ chapter.tag }}</span>
+            <p>{{ chapter.line }}</p>
+        </li>
+        {% endfor %}
+    </ol>
+</section>
+
+<button type="button" class="vibe-switch" id="vibe-switch">vibe: <span id="vibe-name">vanilla</span></button>
 
 <!-- Footer -->
 <footer class="site-footer">

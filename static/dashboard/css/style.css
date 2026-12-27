@@ -3,20 +3,24 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* Palette: pure black, white type */
-  color-scheme: dark;
-  --clr-paper: #000000;           /* page background */
-  --clr-card: #0b0b0b;            /* card / panel background */
-  --clr-tint: #1a1a1a;            /* soft tint: chips, placeholders */
-  --clr-ink: #ffffff;             /* primary text */
-  --clr-ink-muted: #bdbdbd;       /* secondary text */
-  --clr-ink-faint: #9a9a9a;       /* tertiary text, labels */
-  --clr-accent: #ffffff;          /* links, highlights */
-  --clr-accent-dark: #d9d9d9;     /* hover */
-  --clr-accent-light: #262626;    /* tint, offset shadows */
-  --clr-pop: #ffffff;             /* inverted fills: pills, chips */
-  --clr-on-pop: #000000;          /* text on inverted fills */
-  --clr-border: #3a3a3a;          /* outlines */
+  /* Palette: vanilla gold paper, dark ink, coral pop */
+  color-scheme: light;
+  --clr-paper: #F3E1A5;           /* page background (Vanilla Gold) */
+  --clr-card: #FFF8E1;            /* card / panel background */
+  --clr-tint: #FBEDBD;            /* soft tint: chips, placeholders */
+  --clr-ink: #1f1a12;             /* primary text */
+  --clr-ink-muted: #4f4530;       /* secondary text */
+  --clr-ink-faint: #6b5d3f;       /* tertiary text, labels */
+  --clr-accent: #1f1a12;          /* links, highlights */
+  --clr-accent-dark: #a8361b;     /* link hover */
+  --clr-accent-light: #d9bf6c;    /* tint, offset shadows */
+  --clr-pop: #1f1a12;             /* inverted fills: pills, chips */
+  --clr-on-pop: #FFF8E1;          /* text on inverted fills */
+  --clr-hover: #FF8A65;           /* coral fill on hover */
+  --clr-border: #1f1a12;          /* outlines */
+  --clr-on-hover: #1f1a12;        /* text on the coral fill */
+  --clr-shadow: #1f1a12;          /* hover shadow */
+  --heat-1: #e8d691; --heat-2: #ffc2a8; --heat-3: #ff8a65; --heat-4: #d9542f; --heat-5: #1f1a12;
 
   /* Typography: handwritten headings, Inter for text */
   --font-display: 'Shadows Into Light', 'Segoe Print', 'Comic Sans MS', cursive;
@@ -47,7 +51,7 @@
 
   /* Shadows */
   --shadow-card: 4px 4px 0 var(--clr-accent-light);
-  --shadow-hover: 6px 6px 0 var(--clr-pop);
+  --shadow-hover: 6px 6px 0 var(--clr-shadow);
 
   /* Transitions */
   --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -192,6 +196,48 @@ ul, ol { list-style: none; }
   max-width: 48ch;
 }
 
+/* Bio is a short monologue: stanzas with a little breathing room */
+.hero__bio p + p { margin-top: 1.1em; }
+
+/* First line of the bio is the hook */
+.hero__bio > p {
+  font-size: 1.35rem;
+  white-space: normal;
+}
+
+/* Rotating card: projects and interests take turns */
+.now {
+  margin-top: var(--sp-24);
+  max-width: 34rem;
+  padding: var(--sp-16) var(--sp-20);
+  background: var(--clr-card);
+  border: 2px solid var(--clr-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.now__list { display: grid; }
+.now__item { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(8px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0.4s; }
+.now__item.is-active { visibility: visible; opacity: 1; transform: none; }
+.now__label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--clr-hover);
+  color: var(--clr-on-hover);
+  border: 2px solid var(--clr-ink);
+  border-radius: var(--radius-xl);
+  padding: 0 10px;
+  margin-bottom: var(--sp-8);
+  transform: rotate(-2deg);
+}
+.now__item a { display: block; font-weight: 600; font-size: 1.1rem; line-height: 1.45; text-decoration: underline; text-underline-offset: 3px; }
+.now__line { display: block; color: var(--clr-ink-muted); font-size: 0.92rem; }
+.now__next { display: block; margin-left: auto; margin-top: var(--sp-8); background: none; border: 0;
+  color: var(--clr-ink); font: 600 0.78rem var(--font-sans); cursor: pointer; }
+
 /* Social links — bottom right */
 .hero__social {
   grid-column: 2;
@@ -218,9 +264,9 @@ ul, ol { list-style: none; }
 }
 
 .social-link:hover {
-  background: var(--clr-pop);
-  border-color: var(--clr-accent);
-  color: var(--clr-on-pop);
+  background: var(--clr-hover);
+  border-color: var(--clr-ink);
+  color: var(--clr-on-hover);
   box-shadow: 3px 3px 0 var(--clr-ink);
   transform: translate(-2px, -2px);
 }
@@ -537,7 +583,7 @@ ul, ol { list-style: none; }
   height: auto;
   border-radius: var(--radius-sm);
   /* GitHub's chart, converted to white-on-black greyscale */
-  filter: grayscale(1) invert(1);
+  filter: grayscale(1) sepia(0.6);
 }
 
 
@@ -657,11 +703,11 @@ ul, ol { list-style: none; }
   transition: opacity 200ms;
 }
 
-.cf-heatmap__cell[data-count="1"] { background: #3a3a3a; }
-.cf-heatmap__cell[data-count="2"] { background: #6b6b6b; }
-.cf-heatmap__cell[data-count="3"] { background: #9a9a9a; }
-.cf-heatmap__cell[data-count="4"] { background: #d0d0d0; }
-.cf-heatmap__cell[data-count="5"] { background: #ffffff; }
+.cf-heatmap__cell[data-count="1"] { background: var(--heat-1); }
+.cf-heatmap__cell[data-count="2"] { background: var(--heat-2); }
+.cf-heatmap__cell[data-count="3"] { background: var(--heat-3); }
+.cf-heatmap__cell[data-count="4"] { background: var(--heat-4); }
+.cf-heatmap__cell[data-count="5"] { background: var(--heat-5); }
 
 .cf-heatmap__cell:hover {
   outline: 2px solid var(--clr-accent-light);
@@ -1013,9 +1059,17 @@ ul, ol { list-style: none; }
 .artist-card:hover,
 .yt-card:hover,
 .film-card:hover {
+  background: var(--clr-hover);
+  color: var(--clr-on-hover);
   box-shadow: var(--shadow-hover);
-  transform: translate(-2px, -2px);
+  transform: translate(-3px, -3px) rotate(-1deg);
 }
+
+/* muted text turns full ink on the coral fill so it stays readable */
+.repo-card:hover *:not(.repo-card__lang),
+.artist-card:hover *,
+.yt-card:hover *:not(.yt-card__initials),
+.film-card:hover * { color: var(--clr-on-hover); }
 
 .repo-card__lang,
 .subsection-header__username {
@@ -1100,4 +1154,131 @@ ul, ol { list-style: none; }
 
   .site-wrapper { max-width: 100%; }
   body { background: white; color: black; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   18. Vibes (the switcher swaps these colour tokens)
+   ═══════════════════════════════════════════════════════════════════════ */
+:root[data-vibe="matcha"] {
+  --clr-paper: #CFE3B4; --clr-card: #F5F9E8; --clr-tint: #E3EFC9;
+  --clr-ink: #16230f; --clr-ink-muted: #3b4a30; --clr-ink-faint: #4f5f42;
+  --clr-accent: #16230f; --clr-accent-light: #9fbd7a; --clr-pop: #16230f; --clr-on-pop: #F5F9E8;
+  --clr-border: #16230f; --clr-hover: #FFB3C7; --clr-on-hover: #16230f; --clr-shadow: #16230f;
+  --heat-1: #dbe9c0; --heat-2: #b4d488; --heat-3: #86b35a; --heat-4: #537d32; --heat-5: #16230f;
+}
+:root[data-vibe="midnight"] {
+  color-scheme: dark;
+  --clr-paper: #15122a; --clr-card: #221d40; --clr-tint: #2e2854;
+  --clr-ink: #F7EFD2; --clr-ink-muted: #cfc7e8; --clr-ink-faint: #a9a1c9;
+  --clr-accent: #F7EFD2; --clr-accent-dark: #ffb199; --clr-accent-light: #3d3670;
+  --clr-pop: #F3E1A5; --clr-on-pop: #15122a; --clr-border: #8b7fd1;
+  --clr-hover: #FF8A65; --clr-on-hover: #1f1a12; --clr-shadow: #8b7fd1;
+  --heat-1: #3d3670; --heat-2: #6357b0; --heat-3: #9a8cf0; --heat-4: #ffb199; --heat-5: #F3E1A5;
+}
+:root[data-vibe="midnight"] .gh-chart__img { filter: invert(0.92) hue-rotate(180deg); }
+
+.vibe-switch {
+  position: fixed; right: 16px; bottom: 16px; z-index: 30;
+  padding: 8px 16px; cursor: pointer;
+  font: 600 0.82rem var(--font-sans);
+  background: var(--clr-card); color: var(--clr-ink);
+  border: 2px solid var(--clr-ink); border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--clr-shadow);
+}
+.vibe-switch:hover { background: var(--clr-hover); color: var(--clr-on-hover); }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   19. Ticker
+   ═══════════════════════════════════════════════════════════════════════ */
+.ticker {
+  overflow: hidden; margin: var(--sp-32) 0 0; transform: rotate(-1.5deg);
+  background: var(--clr-pop); color: var(--clr-on-pop); padding: var(--sp-10) 0;
+}
+.ticker__track { display: flex; width: max-content; animation: ticker 28s linear infinite; }
+.ticker:hover .ticker__track { animation-play-state: paused; }
+.ticker__group { display: flex; flex-shrink: 0; }
+.ticker__group span { padding: 0 var(--sp-16); white-space: nowrap; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.hero { border-bottom: 0; }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   20. Stickers (draggable)
+   ═══════════════════════════════════════════════════════════════════════ */
+.hero__name-block { position: relative; }
+.sticker {
+  position: absolute; z-index: 5; cursor: grab; user-select: none; touch-action: none;
+  padding: 6px 12px; font-size: 0.74rem; font-weight: 600; white-space: nowrap;
+  background: var(--clr-card); color: var(--clr-ink);
+  border: 2px solid var(--clr-ink); border-radius: 10px; box-shadow: 3px 3px 0 var(--clr-shadow);
+  rotate: var(--tilt, 0deg);
+}
+.sticker:active { cursor: grabbing; }
+.sticker--a { top: 6px; left: 128px; --tilt: -5deg; }
+.sticker--b { top: 54px; left: 180px; --tilt: 4deg; background: var(--clr-hover); color: var(--clr-on-hover); }
+.sticker--c { top: 100px; left: 138px; --tilt: -2deg; }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   21. Project stamps
+   ═══════════════════════════════════════════════════════════════════════ */
+.stamp {
+  align-self: flex-start; font-size: 0.64rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.12em; padding: 1px 8px; border: 2px dashed var(--clr-ink);
+  border-radius: 6px; rotate: -3deg;
+}
+.stamp--live { border-style: solid; }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   22. Bento grid for "What I'm into"
+   ═══════════════════════════════════════════════════════════════════════ */
+.bento { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-20); }
+.bento .taste-block {
+  margin: 0; padding: var(--sp-20); min-width: 0;
+  border: 2px solid var(--clr-ink); border-radius: var(--radius-xl); background: var(--clr-tint);
+}
+.bento .taste-block__header { flex-wrap: wrap; }
+.taste-block--spotify { grid-row: span 2; display: flex; flex-direction: column; }
+.bento .spotify-layout { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-16); flex: 1; }
+.bento .artist-row, .bento .playlist-wrap { width: 100%; max-width: none; }
+.bento .playlist-wrap { flex: 1; min-height: 352px; }
+.bento .playlist-embed { height: 100%; min-height: 352px; }
+.bento .yt-grid, .bento .film-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
+@media (max-width: 768px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .taste-block--spotify { grid-row: auto; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   23. Lore timeline
+   ═══════════════════════════════════════════════════════════════════════ */
+.lore { border-left: 3px solid var(--clr-ink); margin-left: 8px; }
+.lore__item { position: relative; padding: 0 0 var(--sp-24) var(--sp-24); }
+.lore__item:last-child { padding-bottom: 0; }
+.lore__item::before {
+  content: ""; position: absolute; left: -10px; top: 4px; width: 17px; height: 17px;
+  border-radius: 50%; background: var(--clr-hover); border: 2px solid var(--clr-ink);
+}
+.lore__tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clr-ink-faint); }
+.lore__item p { font-size: 1.05rem; font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track { animation: none; width: auto; }
+  .ticker__group { flex-wrap: wrap; justify-content: center; }
+  .ticker__group + .ticker__group { display: none; }
+}
+
+/* Small phones: keep stickers on screen and the vibe button out of the way */
+@media (max-width: 480px) {
+  .vibe-switch { right: 10px; bottom: 10px; padding: 5px 12px; font-size: 0.72rem; }
+}
+@media (max-width: 370px) {
+  .sticker { font-size: 0.66rem; padding: 4px 8px; }
+  .sticker--a { left: 108px; }
+  .sticker--b { left: 118px; }
+  .sticker--c { left: 140px; top: 98px; }
 }

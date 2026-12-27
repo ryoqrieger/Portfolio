@@ -75,21 +75,29 @@ GITHUB_CHART_URL = "https://ghchart.rshah.org/ryoqrieger"
 GITHUB_REPOS = [
     {
         "name": "CamNorm-ReID",
+        "stamp": "research",
+        "vibe": "teaching cameras that it's still the same guy.",
         "description": "Camera-Normalised Person Re-Identification with Pose-Diverse Frames.",
         "url": "https://github.com/ryoqrieger/CamNorm-ReID",
     },
     {
         "name": "Mental-Health-Assessment",
+        "stamp": "research",
+        "vibe": "ML that reads the room on student mental health.",
         "description": "Machine Learning-Based Mental Health Status Classification Among Bangladeshi University Students Using Combined Psychometric Scales.",
         "url": "https://github.com/ryoqrieger/Mental-Health-Assessment",
     },
     {
         "name": "Baymax",
+        "stamp": "live",
+        "vibe": "mental health tracking for uni students.",
         "description": "A Mental Health Tracking System Built for University Students.",
         "url": "https://github.com/ryoqrieger/Baymax",
     },
     {
         "name": "CityConnect",
+        "stamp": "building",
+        "vibe": "finding your people, nearby.",
         "description": "A Community-Driven Social Platform Connecting People by Shared Interests, Location, and Local Events.",
         "url": "https://github.com/ryoqrieger/CityConnect",
     },
@@ -192,6 +200,37 @@ LETTERBOXD = {
 }
 
 
+# ── Lore (the story timeline) ──────────────────────────────────────────────────
+# One line each, oldest first. Edit the order or wording freely.
+LORE = [
+    {"tag": "the start", "line": "Signed up for CSE at North South University."},
+    {"tag": "humbling era", "line": "Met Codeforces. It did not go easy."},
+    {"tag": "research arc", "line": "Pointed machine learning at student mental health."},
+    {"tag": "builder mode", "line": "Turned ideas into Baymax and CityConnect."},
+    {"tag": "right now", "line": "Teaching cameras to recognise the same person twice."},
+    {"tag": "side quest", "line": "Learning French. Bonjour, I guess."},
+]
+
+
+# ── Bio rotator: projects and interests take turns ─────────────────────────────
+def build_now_items():
+    projects = [
+        {"label": "currently cooking", "title": r["name"], "url": r["url"], "line": r["vibe"]}
+        for r in GITHUB_REPOS
+    ]
+    interests = [
+        {"label": "on repeat", "title": ", ".join(a["name"] for a in SPOTIFY["artists"]),
+         "url": SPOTIFY["profile_url"], "line": "the debugging soundtrack."},
+        {"label": "binge watching", "title": ", ".join(c["name"] for c in YOUTUBE["favourites"]),
+         "url": "#into", "line": "research, apparently."},
+        {"label": "comfort rewatch", "title": ", ".join(f["title"] for f in LETTERBOXD["films"]),
+         "url": LETTERBOXD["profile_url"], "line": "four films, zero regrets."},
+        {"label": "side quest", "title": "French",
+         "url": "#lore", "line": "two languages weren't enough."},
+    ]
+    return [item for pair in zip(projects, interests) for item in pair]
+
+
 # ── The view ───────────────────────────────────────────────────────────────────
 def index(request):
     repo_full_names = [f"{GITHUB_USERNAME}/{repo['name']}" for repo in GITHUB_REPOS]
@@ -221,6 +260,8 @@ def index(request):
         "tagline": TAGLINE,
         "languages": LANGUAGES,
         "bio": live["bio"],
+        "now_items": build_now_items(),
+        "lore": LORE,
         "social_links": SOCIAL_LINKS,
         "github_repos": github_repos,
         "github_username": GITHUB_USERNAME,
