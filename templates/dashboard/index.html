@@ -70,7 +70,13 @@
                     {% for item in now_items %}
                     <li class="now__item{% if forloop.first %} is-active{% endif %}">
                         <span class="now__label">{{ item.label }}</span>
-                        <a href="{{ item.url }}"{% if item.url|slice:":1" != "#" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title }}</a>
+                        {% if item.links %}
+                            {% for link in item.links %}
+                            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.title }}</a>
+                            {% endfor %}
+                        {% else %}
+                            <a href="{{ item.url }}"{% if item.url|slice:":1" != "#" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title }}</a>
+                        {% endif %}
                         <span class="now__line">{{ item.line }}</span>
                     </li>
                     {% endfor %}
@@ -247,7 +253,7 @@
 
         <div class="film-grid book-grid">
             {% for book in goodreads.books %}
-            <a href="{{ goodreads.profile_url }}" target="_blank" rel="noopener noreferrer" class="film-card">
+            <a href="{{ book.url }}" target="_blank" rel="noopener noreferrer" class="film-card">
                 <div class="film-card__poster-wrap">
                     <img src="{% static 'dashboard/img/books/'|add:book.cover_filename %}" alt="{{ book.title }}" class="film-card__poster" loading="lazy">
                 </div>

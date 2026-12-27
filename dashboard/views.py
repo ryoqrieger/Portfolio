@@ -206,9 +206,11 @@ GOODREADS = {
     "profile_url": "https://www.goodreads.com/ryoqrieger",
     "books": [
         {"title": "Crime and Punishment", "author": "Fyodor Dostoevsky",
-         "cover_filename": "crime_and_punishment.jpg"},
+         "cover_filename": "crime_and_punishment.jpg",
+         "url": "https://www.goodreads.com/book/show/7144.Crime_and_Punishment"},
         {"title": "Absolute Batman: Devil's Workshop", "author": "Scott Snyder",
-         "cover_filename": "absolute_batman.jpg"},
+         "cover_filename": "absolute_batman.jpg",
+         "url": "https://www.goodreads.com/book/show/250487130-absolute-batman-vol-3"},
     ],
 }
 
@@ -232,7 +234,7 @@ def build_now_items():
     ]
     interests = [
         {"label": "currently reading", "title": " + ".join(b["title"] for b in GOODREADS["books"]),
-         "url": GOODREADS["profile_url"], "line": "one heavy classic, one dark knight."},
+         "url": GOODREADS["profile_url"], "links": GOODREADS["books"], "line": "one heavy classic, one dark knight."},
         {"label": "on repeat", "title": ", ".join(a["name"] for a in SPOTIFY["artists"]),
          "url": SPOTIFY["profile_url"], "line": "the debugging soundtrack."},
         {"label": "watching", "title": ", ".join(c["name"] for c in YOUTUBE["favourites"]),
