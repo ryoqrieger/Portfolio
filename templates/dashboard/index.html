@@ -12,9 +12,15 @@
         <!-- Left column: identity -->
         <div class="hero__name-block">
             <div class="stickers" aria-hidden="true">
-                <span class="sticker sticker--a">works on my machine</span>
-                <span class="sticker sticker--b">bonjour (still learning)</span>
-                <span class="sticker sticker--c">drag me</span>
+                <span class="sticker">
+                    <svg viewBox="0 0 48 56" width="44" height="52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M24 0v18"/>
+                        <path d="M19 27 9 21 5 26M18 31 7 30 3 37M19 35 10 40 8 48M22 37 18 46 20 53M29 27l10-6 4 5M30 31l11-1 4 7M29 35l9 5 2 8M26 37l4 9-2 7"/>
+                        <circle cx="24" cy="22" r="5" fill="currentColor"/>
+                        <ellipse cx="24" cy="33" rx="8" ry="9" fill="currentColor"/>
+                    </svg>
+                    drag me
+                </span>
             </div>
             <div class="hero__avatar-wrap">
                 <img src="{% static 'dashboard/img/profile.jpg' %}" alt="Farhan Shahid" class="hero__avatar" onerror="this.parentElement.classList.add('hero__avatar-wrap--fallback')">
@@ -199,6 +205,7 @@
     <h2 class="section__title">What I'm Into</h2>
 
     <div class="bento">
+        <div class="bento__col">
     <!-- Spotify -->
     <div class="taste-block taste-block--spotify">
         <div class="taste-block__header">
@@ -228,6 +235,32 @@
         </div>
     </div>
 
+    <!-- Goodreads -->
+    <div class="taste-block taste-block--books">
+        <div class="taste-block__header">
+            <a href="{{ goodreads.profile_url }}" target="_blank" rel="noopener noreferrer" class="subsection-header__link">
+                <i class="fa-brands fa-goodreads"></i>
+                <span>Goodreads</span>
+            </a>
+            <span class="taste-block__subtitle">currently reading</span>
+        </div>
+
+        <div class="film-grid book-grid">
+            {% for book in goodreads.books %}
+            <a href="{{ goodreads.profile_url }}" target="_blank" rel="noopener noreferrer" class="film-card">
+                <div class="film-card__poster-wrap">
+                    <img src="{% static 'dashboard/img/books/'|add:book.cover_filename %}" alt="{{ book.title }}" class="film-card__poster" loading="lazy">
+                </div>
+                <div class="film-card__info">
+                    <span class="film-card__title">{{ book.title }}</span>
+                    <span class="film-card__year">{{ book.author }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+        </div>
+        <div class="bento__col">
     <!-- YouTube -->
     <div class="taste-block taste-block--youtube">
         <div class="taste-block__header">
@@ -275,6 +308,7 @@
             {% endfor %}
         </div>
     </div>
+        </div>
     </div>
 
 </section>

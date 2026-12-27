@@ -83,7 +83,7 @@ GITHUB_REPOS = [
     {
         "name": "Mental-Health-Assessment",
         "stamp": "research",
-        "vibe": "ML that reads the room on student mental health.",
+        "vibe": "machine learning for student mental health.",
         "description": "Machine Learning-Based Mental Health Status Classification Among Bangladeshi University Students Using Combined Psychometric Scales.",
         "url": "https://github.com/ryoqrieger/Mental-Health-Assessment",
     },
@@ -200,6 +200,18 @@ LETTERBOXD = {
 }
 
 
+# ── Goodreads ──────────────────────────────────────────────────────────────────
+# Currently reading. Covers go in static/dashboard/img/books/.
+GOODREADS = {
+    "profile_url": "https://www.goodreads.com/ryoqrieger",
+    "books": [
+        {"title": "Crime and Punishment", "author": "Fyodor Dostoevsky",
+         "cover_filename": "crime_and_punishment.jpg"},
+        {"title": "Absolute Batman: Devil's Workshop", "author": "Scott Snyder",
+         "cover_filename": "absolute_batman.jpg"},
+    ],
+}
+
 # ── Lore (the story timeline) ──────────────────────────────────────────────────
 # One line each, oldest first. Edit the order or wording freely.
 LORE = [
@@ -215,20 +227,24 @@ LORE = [
 # ── Bio rotator: projects and interests take turns ─────────────────────────────
 def build_now_items():
     projects = [
-        {"label": "currently cooking", "title": r["name"], "url": r["url"], "line": r["vibe"]}
+        {"label": "currently building", "title": r["name"], "url": r["url"], "line": r["vibe"]}
         for r in GITHUB_REPOS
     ]
     interests = [
+        {"label": "currently reading", "title": " + ".join(b["title"] for b in GOODREADS["books"]),
+         "url": GOODREADS["profile_url"], "line": "one heavy classic, one dark knight."},
         {"label": "on repeat", "title": ", ".join(a["name"] for a in SPOTIFY["artists"]),
          "url": SPOTIFY["profile_url"], "line": "the debugging soundtrack."},
-        {"label": "binge watching", "title": ", ".join(c["name"] for c in YOUTUBE["favourites"]),
-         "url": "#into", "line": "research, apparently."},
+        {"label": "watching", "title": ", ".join(c["name"] for c in YOUTUBE["favourites"]),
+         "url": "#into", "line": "good company between experiments."},
         {"label": "comfort rewatch", "title": ", ".join(f["title"] for f in LETTERBOXD["films"]),
-         "url": LETTERBOXD["profile_url"], "line": "four films, zero regrets."},
-        {"label": "side quest", "title": "French",
+         "url": LETTERBOXD["profile_url"], "line": "four films worth returning to."},
+        {"label": "learning", "title": "French",
          "url": "#lore", "line": "two languages weren't enough."},
     ]
-    return [item for pair in zip(projects, interests) for item in pair]
+    # Alternate project / interest; the extra interest goes last.
+    mixed = [item for pair in zip(projects, interests) for item in pair]
+    return mixed + interests[len(projects):]
 
 
 # ── The view ───────────────────────────────────────────────────────────────────
@@ -271,6 +287,7 @@ def index(request):
         "spotify": SPOTIFY,
         "youtube": YOUTUBE,
         "letterboxd": LETTERBOXD,
+        "goodreads": GOODREADS,
     }
 
     return render(request, "dashboard/index.html", context)

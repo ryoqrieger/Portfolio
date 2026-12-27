@@ -8,22 +8,36 @@ This is my personal site: **one page** that shows what I'm building and what I'm
 
 But it's not a boring static page. Lowkey, a lot is happening behind the scenes:
 
-- The **bio is written by an AI** (Groq) and refreshes itself every day.
+- The **bio is a tiny AI-written caption** (Groq) that refreshes itself every day.
+- A card under it **rotates between projects and interests**, so both get screen time.
+- **Three vibes** (vanilla, matcha, midnight), a scrolling ticker, a draggable spider sticker and a lore timeline.
 - My **GitHub repos** show live star counts and languages.
 - My **Codeforces** stats, rating graph, and a 26-week submission heatmap are pulled in real time.
-- My **Spotify, YouTube and Letterboxd** faves sit under "what I'm into".
+- My **Spotify, YouTube, Letterboxd and Goodreads** faves sit under "what I'm into".
 - If *every* outside service dies at once, the page **still loads**. No 500 errors. No cap.
 
 ## What's on the page
 
 | Section | What you get |
 |---|---|
-| Hero | Name, handle, tagline, profile pic, the AI bio, language chips, and social links (Instagram, X, LinkedIn, ResearchGate, GitHub, YouTube, Twitch) |
-| What I'm building | 4 repo cards with live star count and language, my GitHub contribution chart, and a Codeforces card (rating, max rating, rank, problems solved, rating history line chart, submission heatmap) |
-| What I'm into | Spotify artists and an embedded playlist, YouTubers I'm obsessed with, and 4 films I keep rewatching |
+| Hero | Name, handle, tagline, profile pic, a draggable sticker, the short AI bio, the rotating projects-and-interests card, language chips, and social links (Instagram, X, LinkedIn, ResearchGate, GitHub, YouTube, Twitch) |
+| Ticker | A tilted scrolling strip of what I'm about |
+| What I'm building | 4 repo cards with a status stamp (research, live or building) plus live star count and language, my GitHub contribution chart, and a Codeforces card (rating, max rating, rank, problems solved, rating history line chart, submission heatmap) |
+| What I'm into | A bento grid: Spotify artists and an embedded playlist, YouTubers I'm obsessed with, 4 films I keep rewatching, and the books I am currently reading (Goodreads) |
+| Lore | A short timeline of how I got here |
 | Footer | Built-with line and a link to this repo |
 
-The look is pure black and white with handwritten-style headings and clean Inter body text, plus small hover animations and no heavy frontend framework.
+The default look is Vanilla Gold with dark ink, coral hovers, handwritten-style headings and clean Inter body text. There is no heavy frontend framework.
+
+## The fun stuff
+
+| Thing | How it works |
+|---|---|
+| Rotating card | Alternates project and interest every 3 seconds, pauses on hover or focus, and has a "next" button |
+| Vibe switcher | Swaps the CSS colour tokens between vanilla, matcha and midnight, remembers the pick in `localStorage`, and redraws the rating chart to match |
+| Spider sticker | Drag it around with a mouse or finger (pointer events, no library) |
+| Ticker | Pure CSS loop that pauses on hover |
+| Project stamps and lore | Plain lists in `views.py`, so they are easy to edit |
 
 ## Architecture
 
@@ -119,9 +133,10 @@ All three are registered in the Django admin, so I can check when stuff last ref
 
 #### `groq_service`
 
-- Asks a Groq-hosted model (`openai/gpt-oss-20b`) for a short, casual first-person bio using a carefully tuned prompt (relaxed tone, no cringe metaphors).
+- Asks a Groq-hosted model (`openai/gpt-oss-20b`) for a short three-line bio: ambitious and humble.
+- Anything over 35 words gets rejected, including old long bios still sitting in the cache.
 - 8-second timeout, low reasoning effort, and a modest temperature so it stays consistent.
-- No API key, or AI is down? It quietly uses the hand-written fallback bio.
+- No API key, AI is down, or it rambles? It falls back to the last good cached bio, then the hand-written one.
 
 #### `live_data`
 
@@ -133,8 +148,8 @@ All three are registered in the Django admin, so I can check when stuff last ref
 
 - **Server-rendered Django templates** (`base.html` and `dashboard/index.html`). No React, no build step.
 - **One stylesheet** with design tokens (colors, fonts, spacing) in a single block at the top, so re-theming is a few-line change.
-- **`widgets.js`** (vanilla JS) reads the JSON that Django embeds in the page and draws the **Chart.js** rating chart and the heatmap grid.
-- Font Awesome icons, Google Fonts (handwritten headings and Inter), and a `prefers-reduced-motion` rule so animations turn off for people who want that.
+- **`widgets.js`** (vanilla JS) draws the **Chart.js** rating chart and heatmap from JSON that Django embeds in the page, and runs the rotating card, vibe switcher and sticker.
+- Font Awesome icons, Google Fonts (handwritten headings and Inter), and `prefers-reduced-motion` support: the ticker stops and the card stops auto-rotating.
 - Fully responsive: the desktop layout collapses to a single column on phones.
 
 ## Project layout
@@ -148,7 +163,7 @@ Portfolio/
 │   ├── urls.py               # /admin/ and the single page
 │   └── wsgi.py
 ├── dashboard/                # the one app
-│   ├── views.py              # profile config and the index view
+│   ├── views.py              # profile config, lore, rotator items, index view
 │   ├── models.py             # 3 cache tables
 │   ├── admin.py              # cache rows visible in /admin/
 │   ├── tests.py              # resilience and static-file tests
@@ -163,7 +178,7 @@ Portfolio/
 └── static/dashboard/
     ├── css/style.css
     ├── js/widgets.js
-    └── img/                  # profile, artists, YouTubers, film posters
+    └── img/                  # profile, artists, YouTubers, film posters, book covers
 ```
 
 ## Design choices (aka why I built it like this)

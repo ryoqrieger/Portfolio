@@ -1209,16 +1209,14 @@ ul, ol { list-style: none; }
    ═══════════════════════════════════════════════════════════════════════ */
 .hero__name-block { position: relative; }
 .sticker {
-  position: absolute; z-index: 5; cursor: grab; user-select: none; touch-action: none;
-  padding: 6px 12px; font-size: 0.74rem; font-weight: 600; white-space: nowrap;
+  position: absolute; z-index: 5; top: 0; left: 140px; cursor: grab; user-select: none; touch-action: none;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 0 10px 8px; font-size: 0.74rem; font-weight: 600; white-space: nowrap;
   background: var(--clr-card); color: var(--clr-ink);
-  border: 2px solid var(--clr-ink); border-radius: 10px; box-shadow: 3px 3px 0 var(--clr-shadow);
-  rotate: var(--tilt, 0deg);
+  border: 2px solid var(--clr-ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--clr-shadow);
+  rotate: 4deg;
 }
 .sticker:active { cursor: grabbing; }
-.sticker--a { top: 6px; left: 128px; --tilt: -5deg; }
-.sticker--b { top: 54px; left: 180px; --tilt: 4deg; background: var(--clr-hover); color: var(--clr-on-hover); }
-.sticker--c { top: 100px; left: 138px; --tilt: -2deg; }
 
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -1241,15 +1239,18 @@ ul, ol { list-style: none; }
   border: 2px solid var(--clr-ink); border-radius: var(--radius-xl); background: var(--clr-tint);
 }
 .bento .taste-block__header { flex-wrap: wrap; }
-.taste-block--spotify { grid-row: span 2; display: flex; flex-direction: column; }
+/* Two columns: Spotify + books on the left, YouTube + films on the right */
+.bento__col { display: flex; flex-direction: column; gap: var(--sp-20); min-width: 0; }
+.taste-block--spotify { flex: 1; display: flex; flex-direction: column; }
 .bento .spotify-layout { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-16); flex: 1; }
 .bento .artist-row, .bento .playlist-wrap { width: 100%; max-width: none; }
-.bento .playlist-wrap { flex: 1; min-height: 352px; }
-.bento .playlist-embed { height: 100%; min-height: 352px; }
+.bento .playlist-wrap { flex: 1; min-height: 232px; }
+.bento .playlist-embed { height: 100%; min-height: 232px; }
 .bento .yt-grid, .bento .film-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
+/* Book covers reuse the film cards; two per row */
+.bento .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 768px) {
   .bento { grid-template-columns: minmax(0, 1fr); }
-  .taste-block--spotify { grid-row: auto; }
 }
 
 
@@ -1275,10 +1276,4 @@ ul, ol { list-style: none; }
 /* Small phones: keep stickers on screen and the vibe button out of the way */
 @media (max-width: 480px) {
   .vibe-switch { right: 10px; bottom: 10px; padding: 5px 12px; font-size: 0.72rem; }
-}
-@media (max-width: 370px) {
-  .sticker { font-size: 0.66rem; padding: 4px 8px; }
-  .sticker--a { left: 108px; }
-  .sticker--b { left: 118px; }
-  .sticker--c { left: 140px; top: 98px; }
 }

@@ -12,25 +12,25 @@ GROQ_TIMEOUT_SECONDS = 8
 # Used when GROQ is unavailable or the API key isn't set. Stanzas are separated
 # by a blank line; the page turns line breaks into <br> and blank lines into paragraphs.
 
-# Anything longer than this is not shown (this also retires old, long cached bios).
-BIO_MAX_WORDS = 40
+# Anything longer than this is not shown.
+BIO_MAX_WORDS = 35
 
-FALLBACK_BIO = """Who am I?
-Just a CSE kid at North South University, trying to teach machines to get people.
-Still buffering on myself tho."""
+FALLBACK_BIO = f"""Who am I?
+A CSE student in Dhaka, working towards machines that truly understand people.
+Big goal, long way to go."""
 
-BIO_PROMPT = """Write a tiny first-person bio for Farhan, a CSE undergraduate at North South University in Dhaka who is into AI/ML research.
+BIO_PROMPT = f"""Write a short first-person bio for Farhan, a CSE undergraduate at North South University in Dhaka who is into AI/ML research.
 
 Rules:
-- 18 to 30 words. Never more than 35.
+- 20 to 30 words. Never more than 35.
 - Three short lines. First line is exactly: Who am I?
-- Catchy, cool, Gen Z, a bit self-deprecating, like a confident caption. At most one slang word. Never cringe.
+- Cool, catchy, ambitious and humble. Confident about the goal, honest about still learning.
 - Do not list or name his projects (the page shows those separately).
 - No emojis, no hashtags, no markdown, no quotation marks. Do not end with his name.
 - Do not invent facts.
 
-Style reference (same length and energy, write a fresh one):
-""" + FALLBACK_BIO + """
+Style reference (same length and tone, write a fresh one):
+{FALLBACK_BIO}
 
 Output only the bio."""
 
