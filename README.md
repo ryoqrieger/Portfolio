@@ -133,7 +133,7 @@ All three are registered in the Django admin, so I can check when stuff last ref
 
 #### `groq_service`
 
-- Asks a Groq-hosted model (`openai/gpt-oss-20b`) for a short three-line bio: ambitious and humble.
+- Asks a Groq-hosted model (`openai/gpt-oss-20b`) for a short three-line bio about helping the people around me with AI/ML.
 - Anything over 35 words gets rejected, including old long bios still sitting in the cache.
 - 8-second timeout, low reasoning effort, and a modest temperature so it stays consistent.
 - No API key, AI is down, or it rambles? It falls back to the last good cached bio, then the hand-written one.

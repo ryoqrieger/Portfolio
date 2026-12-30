@@ -16,15 +16,16 @@ GROQ_TIMEOUT_SECONDS = 8
 BIO_MAX_WORDS = 35
 
 FALLBACK_BIO = f"""Who am I?
-A CSE student in Dhaka, working towards machines that truly understand people.
-Big goal, long way to go."""
+I look at the people around me and see problems AI could help solve.
+So I build. From Dhaka, for them."""
 
 BIO_PROMPT = f"""Write a short first-person bio for Farhan, a CSE undergraduate at North South University in Dhaka who is into AI/ML research.
 
 Rules:
 - 20 to 30 words. Never more than 35.
 - Three short lines. First line is exactly: Who am I?
-- Cool, catchy, ambitious and humble. Confident about the goal, honest about still learning.
+- Cool and catchy. The idea: he pays attention to the people around him and works out how AI/ML can help them.
+- Show that through what he does, not by describing his character.
 - Do not list or name his projects (the page shows those separately).
 - No emojis, no hashtags, no markdown, no quotation marks. Do not end with his name.
 - Do not invent facts.
